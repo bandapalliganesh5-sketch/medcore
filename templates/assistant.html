@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from '_macros.html' import ic %}
+{% block content %}
+<div class="chat-grid">
+  <div class="card orb-card"><canvas id="orb" aria-hidden="true"></canvas><div class="orb-cap"><b>Admin assistant</b><small id="orbState">Ready</small></div>
+    <p class="fine">Administrative help only. It reads your hospital data and doesn't give medical advice.</p></div>
+  <div class="card chat">
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="sugg" id="sugg"></div>
+    <form class="composer" id="chatForm"><input id="chatIn" placeholder="Ask about appointments, beds, billing, reports…" maxlength="400" autocomplete="off" aria-label="Message"><button class="btn" aria-label="Send">{{ ic('send') }}</button></form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/static/js/three-scenes.js"></script><script src="/static/js/pages/assistant.js"></script>{% endblock %}

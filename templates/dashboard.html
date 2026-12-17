@@ -1,0 +1,43 @@
+{% extends 'base.html' %}{% from '_macros.html' import ic %}
+{% block content %}
+<div class="grid hero-grid">
+  <div class="card hero-3d">
+    <canvas id="scene" aria-label="Interactive 3D hospital model"></canvas>
+    <div class="hero-copy"><h2>Good day, {{ user.full_name.split()[0] }}</h2><p id="heroLine">Loading today's picture…</p></div>
+    <div class="chips" id="camChips" role="group" aria-label="Camera views">
+      <button class="chip on" data-v="overview">Overview</button><button class="chip" data-v="wings">Wings</button><button class="chip" data-v="roof">Rooftop</button>
+    </div>
+    <div class="hint" id="pickHint">Hover the floating icons · click to open</div>
+  </div>
+  <div class="card next tilt">
+    <div class="next-h">{{ ic('calendar') }}<span>Next appointment</span></div>
+    <div id="nextBox" class="next-body">…</div>
+    <div class="quick" id="quick"></div>
+  </div>
+</div>
+
+<div class="stats" id="stats">
+  <div class="card stat tilt"><span class="tile">{{ ic('users') }}</span><b data-k="patients">0</b><small>Total patients</small></div>
+  <div class="card stat tilt"><span class="tile">{{ ic('user') }}</span><b data-k="doctors">0</b><small id="docSub">Total doctors</small></div>
+  <div class="card stat tilt"><span class="tile">{{ ic('calendar') }}</span><b data-k="appts_today">0</b><small id="apSub">Today's appointments</small></div>
+  <div class="card stat tilt"><span class="tile">{{ ic('bed') }}</span><b data-k="beds_available">0</b><small id="bedSub">Available beds</small></div>
+  <div class="card stat tilt"><span class="tile">{{ ic('coin') }}</span><b data-k="revenue" data-money="1">0</b><small id="revSub">Hospital revenue</small></div>
+</div>
+
+<div class="grid two">
+  <div class="card"><div class="card-h"><h3>Patient statistics</h3><small>New registrations, 6 months</small></div><div class="chart"><canvas id="cPatients"></canvas></div></div>
+  <div class="card"><div class="card-h"><h3>Appointment analytics</h3><small>Last 14 days</small></div><div class="chart"><canvas id="cAppts"></canvas></div></div>
+</div>
+<div class="grid three">
+  <div class="card"><div class="card-h"><h3>Patients by status</h3></div><div class="chart sm"><canvas id="cStatus"></canvas></div></div>
+  <div class="card"><div class="card-h"><h3>Revenue collected</h3><small>Last 7 days</small></div><div class="chart sm"><canvas id="cRev"></canvas></div></div>
+  <div class="card"><div class="card-h"><h3>Recent patient activity</h3></div><ul class="feed" id="feed"></ul></div>
+</div>
+<div class="card ai-reports"><div class="card-h"><h3>{{ ic('spark') }} AI-generated report</h3><a class="btn ghost sm" href="/reports">Open reports</a></div><div class="insights" id="insights"></div></div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/js/three-scenes.js"></script>
+<script src="/static/js/pages/dashboard.js"></script>
+{% endblock %}

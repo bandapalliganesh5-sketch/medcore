@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% from '_macros.html' import ic %}
+{% block content %}
+<div class="grid two">
+  <div class="card"><div class="card-h"><h3>Your account</h3></div>
+    <p class="muted">Signed in as <b>{{ user.full_name }}</b> ({{ user.role }}).</p>
+    <form id="pwForm" class="form" novalidate></form></div>
+  <div class="card admin-only" id="hospCard" hidden><div class="card-h"><h3>Hospital settings</h3></div><form id="hospForm" class="form" novalidate></form></div>
+</div>
+<div class="card admin-only" id="usersCard" hidden><div class="toolbar"><h3>Staff accounts</h3><span class="grow"></span><button class="btn" id="addUser">{{ ic('plus') }} Add user</button></div><div class="tablewrap" id="users"></div></div>
+<div class="card admin-only" id="auditCard" hidden><div class="card-h"><h3>Audit log</h3><small>Who changed what</small></div><div class="tablewrap" id="audit"></div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/crud.js"></script><script src="/static/js/pages/settings.js"></script>{% endblock %}

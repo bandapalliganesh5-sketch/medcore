@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% from '_macros.html' import ic %}
+{% block content %}
+<div class="card">
+  <div class="toolbar noprint">
+    <div class="seg" id="period"><button data-p="daily">Daily</button><button class="on" data-p="weekly">Weekly</button><button data-p="monthly">Monthly</button></div>
+    <span class="grow"></span>
+    <button class="btn ghost" id="printBtn">{{ ic('print') }} Print</button>
+    <a class="btn" id="csvBtn" href="#">{{ ic('download') }} Export CSV</a>
+  </div>
+  <div class="ai-sum"><span class="tile sm">{{ ic('spark') }}</span><div><b>AI summary</b><p id="sum">Loading…</p><small id="gen"></small></div></div>
+</div>
+<div class="stats" id="kpis"></div>
+<div class="grid two">
+  <div class="card"><div class="card-h"><h3>Appointments</h3></div><div class="chart"><canvas id="rA"></canvas></div></div>
+  <div class="card"><div class="card-h"><h3>Revenue collected</h3></div><div class="chart"><canvas id="rR"></canvas></div></div>
+</div>
+<div class="grid two">
+  <div class="card"><div class="card-h"><h3>Patient statistics</h3></div><div id="pstats"></div></div>
+  <div class="card"><div class="card-h"><h3>Top doctors</h3></div><div id="top"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><script src="/static/js/pages/reports.js"></script>{% endblock %}

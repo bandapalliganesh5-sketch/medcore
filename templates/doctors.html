@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% from '_macros.html' import ic %}
+{% block content %}
+<div class="card">
+  <div class="toolbar">
+    <label class="search">{{ ic('search') }}<input id="q" placeholder="Search name or specialty" aria-label="Search"></label>
+    <select id="f1" aria-label="Department"><option value="">All departments</option>{% for d in app_ctx.departments %}<option>{{ d }}</option>{% endfor %}</select>
+    <span class="grow"></span>
+    <button class="btn" id="addBtn" hidden>{{ ic('plus') }} Add doctor</button>
+  </div>
+  <div class="tablewrap" id="mount"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/crud.js"></script><script src="/static/js/pages/doctors.js"></script>{% endblock %}

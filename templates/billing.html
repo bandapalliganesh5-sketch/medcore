@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from '_macros.html' import ic %}
+{% block content %}
+<div class="mini-stats" id="billStats"></div>
+<div class="card">
+  <div class="toolbar">
+    <div class="seg" role="tablist"><button class="on" data-tab="bills">Bills</button><button data-tab="payments">Payment history</button></div>
+    <label class="search">{{ ic('search') }}<input id="q" placeholder="Search patient or invoice" aria-label="Search"></label>
+    <select id="f1" aria-label="Status"><option value="">All statuses</option><option>Unpaid</option><option>Partial</option><option>Paid</option></select>
+    <span class="grow"></span>
+    <button class="btn" id="addBtn" hidden>{{ ic('plus') }} Generate bill</button>
+  </div>
+  <div class="tablewrap" id="mount"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/crud.js"></script><script src="/static/js/pages/billing.js"></script>{% endblock %}

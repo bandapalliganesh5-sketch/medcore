@@ -1,0 +1,36 @@
+{% from '_macros.html' import ic %}<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · {{ hospital }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head><body>
+{% include '_sprite.html' %}
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="app">
+  <aside class="side" id="side">
+    <a class="brand" href="/"><span class="logo"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg></span><span><b>MedCore</b><small>{{ hospital }}</small></span></a>
+    <nav>{% for href, mod, label, icon in nav %}
+      <a class="nav {{ 'on' if mod == active }}" href="{{ href }}">{{ ic(icon) }}<span>{{ label }}</span></a>{% endfor %}
+    </nav>
+    <div class="side-foot">
+      <div class="me"><span class="avatar">{{ user.full_name[:1] }}</span><span><b>{{ user.full_name }}</b><small>{{ user.role|capitalize }}</small></span></div>
+      <button class="icon-btn light" id="logout" title="Sign out" aria-label="Sign out">{{ ic('logout') }}</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn menu" id="menuBtn" aria-label="Open menu">{{ ic('menu') }}</button>
+      <h1>{{ title }}</h1>
+      {% if 'r' in app_ctx.can.patients %}<label class="gsearch">{{ ic('search') }}<input id="gsearch" placeholder="Find a patient…" aria-label="Find a patient"></label>{% endif %}
+    </header>
+    <section class="view">{% block content %}{% endblock %}</section>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<div id="toasts" aria-live="polite"></div>
+<script>window.APP={{ app_ctx|tojson }};</script>
+<script src="/static/js/app.js"></script>
+{% block scripts %}{% endblock %}
+</body></html>

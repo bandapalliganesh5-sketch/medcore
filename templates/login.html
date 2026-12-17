@@ -1,0 +1,29 @@
+{% from '_macros.html' import ic %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · MedCore</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css"></head>
+<body class="login-body">
+{% include '_sprite.html' %}
+<canvas id="scene" class="login-scene" aria-hidden="true"></canvas>
+<div class="login-wrap">
+  <div class="login-copy">
+    <span class="logo big"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg></span>
+    <h1>Hospital administration, handled.</h1>
+    <p>Appointments, billing, beds and reports in one calm workspace. Drag the hospital to look around.</p>
+  </div>
+  <form class="card glass-dark login-card" id="loginForm" novalidate>
+    <h2>Sign in</h2>
+    <div class="field"><label for="u">Username</label><input id="u" autocomplete="username" required autofocus></div>
+    <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn block" id="go">Sign in</button>
+    <div class="demo"><small>Demo accounts (remove before real use)</small>
+      <div><button type="button" data-u="admin" data-p="Admin@123">Admin</button><button type="button" data-u="staff" data-p="Staff@123">Front desk</button><button type="button" data-u="doctor" data-p="Doctor@123">Doctor</button></div>
+    </div>
+  </form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/static/js/three-scenes.js"></script>
+<script src="/static/js/pages/login.js"></script>
+</body></html>

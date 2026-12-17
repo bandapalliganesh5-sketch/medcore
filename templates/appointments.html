@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% from '_macros.html' import ic %}
+{% block content %}
+<div class="card">
+  <div class="toolbar">
+    <label class="search">{{ ic('search') }}<input id="q" placeholder="Search patient, doctor or reason" aria-label="Search"></label>
+    <select id="f2" aria-label="When"><option value="">All dates</option><option value="today">Today</option><option value="upcoming">Upcoming</option><option value="history">History</option></select><select id="f1" aria-label="Status"><option value="">All statuses</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select>
+    <span class="grow"></span>
+    <button class="btn" id="addBtn" hidden>{{ ic('plus') }} Book appointment</button>
+  </div>
+  <div class="tablewrap" id="mount"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/crud.js"></script><script src="/static/js/pages/appointments.js"></script>{% endblock %}
